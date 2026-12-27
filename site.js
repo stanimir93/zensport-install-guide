@@ -1,10 +1,10 @@
 // The site in one language (from <html lang>): one question, then the video or the step-by-step
-// version for that phone, with tabs to switch. Everything lives in the address, so the phone's
+// version for that phone, with a big switch between them. Everything lives in the address, so the phone's
 // back button works and any place can be sent as a link:
 //   (nothing) the question    #iphone the video    #iphone-3 step 3    #steps the question, then steps
 const lang=document.documentElement.lang,C={
-en:{q:'What phone do you have?',p:'Then we show you how to put ZenSport on your home screen.',change:'Change phone',video:'Video',steps:'Step by step',how:'How do you want to see it?',written:'The steps in writing',dl:'Download the video',voice:'The voice in the video is computer-generated.',back:'Back',next:'Next',again:'Start again',step:(a,b)=>`Step ${a} of ${b}`},
-ro:{q:'Ce telefon ai?',p:'Apoi îți arătăm cum pui ZenSport pe ecranul principal.',change:'Schimbă telefonul',video:'Video',steps:'Pas cu pas',how:'Cum vrei să vezi?',written:'Pașii în scris',dl:'Descarcă videoclipul',voice:'Vocea din videoclip este generată de computer.',back:'Înapoi',next:'Înainte',again:'De la început',step:(a,b)=>`Pasul ${a} din ${b}`}}[lang];
+en:{q:'What phone do you have?',p:'Then we show you how to put ZenSport on your home screen.',change:'Change phone',video:'Video',steps:'Slides',len:s=>`${s} sec, sound`,count:n=>`${n} steps`,how:'How do you want to see it?',written:'The steps in writing',dl:'Download the video',voice:'The voice in the video is computer-generated.',back:'Back',next:'Next',again:'Start again',step:(a,b)=>`Slide ${a} of ${b}`},
+ro:{q:'Ce telefon ai?',p:'Apoi îți arătăm cum pui ZenSport pe ecranul principal.',change:'Schimbă telefonul',video:'Video',steps:'Pas cu pas',len:s=>`${s} s, cu sunet`,count:n=>`${n} pași`,how:'Cum vrei să vezi?',written:'Pașii în scris',dl:'Descarcă videoclipul',voice:'Vocea din videoclip este generată de computer.',back:'Înapoi',next:'Înainte',again:'De la început',step:(a,b)=>`Pasul ${a} din ${b}`}}[lang];
 const phones={iphone:{name:'iPhone',os:'ios',art:'<rect x="1.5" y="1.5" width="45" height="89" rx="11"/><path d="M19 9h10M18 84h12"/>'},android:{name:'Android',os:'android',art:'<rect x="1.5" y="1.5" width="45" height="89" rx="6"/><circle cx="24" cy="9" r="1.5"/><path d="M18 84h12"/>'}};
 const page=document.getElementById('page'),still=matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -21,7 +21,7 @@ function show(moved){
  if(!d)page.innerHTML=`${header('<img src="../assets/zensport-black.svg" alt="ZenSport">')}<main class="ask"><h1 tabindex="-1">${C.q}</h1><p>${C.p}</p><div class="pick">${Object.entries(phones).map(([k,x])=>`<a href="#${k}${hash=='steps'?'-1':''}"><svg viewBox="0 0 48 92" aria-hidden="true">${x.art}</svg>${x.name}<i aria-hidden="true">→</i></a>`).join('')}</div></main>`;
  else{
   if(step)reached[id]=step;
-  const top=`${header(`<a class="btn quiet change" href="#${step?'steps':''}"><span aria-hidden="true">←</span>${C.change}</a>`)}<nav class="tabs" aria-label="${C.how}"><a href="#${id}" ${step?'':'aria-current="page"'}>${C.video}</a><a href="#${id}-${reached[id]||1}" ${step?'aria-current="page"':''}>${C.steps}</a></nav>`;
+  const top=`${header(`<a class="btn quiet change" href="#${step?'steps':''}"><span aria-hidden="true">←</span>${C.change}</a>`)}<nav class="switch" aria-label="${C.how}"><a href="#${id}" ${step?'':'aria-current="page"'}><svg class="solid" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg><span>${C.video} <small>${C.len(VIDEO_SECONDS[id+'-'+lang])}</small></span></a><a href="#${id}-${reached[id]||1}" ${step?'aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="13" height="14"/><path d="M19 7v10M22 9v6"/></svg><span>${C.steps} <small>${C.count(last)}</small></span></a></nav>`;
   if(step){
    if(drawn!=d.os){guide=mountGuide(fit,{os:d.os,lang,bare:true,base:'../'});drawn=d.os}
    page.innerHTML=`${top}<main class="onestep"><div class="text"><div class="count">${d.name} · ${C.step(step,last)}</div><h1 tabindex="-1">${T[step][0]}</h1><p>${T[step][1]}</p></div>

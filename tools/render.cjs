@@ -23,4 +23,4 @@ async function video(k){const [{D,starts}]=await Promise.all(Array.from({length:
  const c=clips(k),delay=c.map((_,i)=>`[${i+1}]aresample=48000,adelay=${Math.round((starts[i]+VOICE_AT)*1000)}[a${i}]`).join(';');
  await run('-f','concat','-i',`${B}/${k}.txt`,...c.flatMap(f=>['-i',f]),'-filter_complex',`${delay};${c.map((_,i)=>`[a${i}]`).join('')}amix=${c.length}:normalize=0,loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000,apad[a]`,'-map','0:v','-map','[a]','-t',D,'-c:v','copy','-c:a','aac','-b:a','128k','-movflags','+faststart',`${root}/videos/${name(k)}.mp4`);
  console.log(name(k),D+'s')}
-Promise.all(keys.map(video)).catch(e=>{console.error(e);process.exit(1)});
+Promise.all(keys.map(video)).then(()=>fs.writeFileSync(root+'/durations.js','// Length of each video in seconds, written by tools/render.cjs\nwindow.VIDEO_SECONDS='+JSON.stringify(Object.fromEntries(keys.map(k=>[k.replace('ios','iphone'),Math.round(secs(`${root}/videos/${name(k)}.mp4`))])))+';\n')).catch(e=>{console.error(e);process.exit(1)});

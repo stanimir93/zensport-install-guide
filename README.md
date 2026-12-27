@@ -2,8 +2,8 @@
 
 How to put the [ZenSport](https://zensport.ro) icon on a phone's home screen, so it opens like an app. For iPhone and Android, in English and Romanian.
 
-- **[The website](https://stanimir93.github.io/zensport-install-guide/)** asks which phone you have, then shows how: as a **video** or **step by step**, with tabs to switch. It opens in the visitor's language, or go straight to [English](https://stanimir93.github.io/zensport-install-guide/en/) or [Romanian](https://stanimir93.github.io/zensport-install-guide/ro/).
-- Links can skip the question: `/ro/#android` is the video, `/ro/#android-1` is step by step.
+- **[The website](https://stanimir93.github.io/zensport-install-guide/)** asks which phone you have, then shows how: as a **video** or as **slides**, with a big switch between them. It opens in the visitor's language, or go straight to [English](https://stanimir93.github.io/zensport-install-guide/en/) or [Romanian](https://stanimir93.github.io/zensport-install-guide/ro/).
+- Links can skip the question: `/ro/#android` is the video, `/ro/#android-1` is the first slide.
 
 The phone screens are drawn, not recorded. Button names follow Apple's iPhone User Guide (iOS 27) and Chrome for Android's own texts; the captions name the older buttons too.
 
