@@ -1,4 +1,4 @@
-// Makes the media for zensport.ro/install: one short silent clip and still per step, and lighter
+// Makes the media for portal.zensport.ro/install: one short silent clip and still per step, and lighter
 // copies of the narrated videos. Run after tools/render.cjs, with the same PLAYWRIGHT and CHROMIUM.
 //   node tools/render-app.cjs <zensport checkout>/frontend/public/media/install
 const {spawn}=require('child_process'),fs=require('fs'),path=require('path');

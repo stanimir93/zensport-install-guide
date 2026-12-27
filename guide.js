@@ -2,7 +2,7 @@
 window.GUIDE_TEXTS={
 ios:{en:[
  ['ZenSport on your iPhone','Put the icon on your home screen. It takes under a minute.'],
- ['Open <em>zensport.ro</em> in Safari','Link opened inside WhatsApp or Facebook? Open it in <b>Safari</b> first.'],
+ ['Open <em>portal.zensport.ro</em> in Safari','Link opened inside WhatsApp or Facebook? Open it in <b>Safari</b> first.'],
  ['Tap the menu next to the address','No such button on your iPhone? Tap <b>•••</b> or the Share icon instead.'],
  ['Tap <em>Share</em>','List of options already open? Skip this step.'],
  ['Tap <em>Add to Home Screen</em>','Scroll down the list to find it.'],
@@ -10,7 +10,7 @@ ios:{en:[
  ['Done! Open ZenSport from its icon','If it asks, sign in once more.']],
 ro:[
  ['ZenSport pe iPhone-ul tău','Pune pictograma pe ecranul principal. Durează sub un minut.'],
- ['Deschide <em>zensport.ro</em> în Safari','Linkul s-a deschis în WhatsApp sau Facebook? Deschide-l mai întâi în <b>Safari</b>.'],
+ ['Deschide <em>portal.zensport.ro</em> în Safari','Linkul s-a deschis în WhatsApp sau Facebook? Deschide-l mai întâi în <b>Safari</b>.'],
  ['Apasă pe meniul de lângă adresă','Nu ai acest buton pe iPhone? Apasă pe <b>•••</b> sau pe pictograma Partajați.'],
  ['Apasă pe <em>Partajați</em>','Lista de opțiuni e deja deschisă? Sari peste acest pas.'],
  ['Apasă pe <em>Adăugați la ecranul principal</em>','Derulează lista în jos ca să găsești opțiunea.'],
@@ -18,14 +18,14 @@ ro:[
  ['Gata! Deschide ZenSport cu o apăsare pe pictogramă','Dacă ți se cere, autentifică-te încă o dată.']]},
 android:{en:[
  ['ZenSport on your Android phone','Put the icon on your home screen. It takes under a minute.'],
- ['Open <em>zensport.ro</em> in Chrome','Link opened inside WhatsApp or Facebook? Open it in <b>Chrome</b> first.'],
+ ['Open <em>portal.zensport.ro</em> in Chrome','Link opened inside WhatsApp or Facebook? Open it in <b>Chrome</b> first.'],
  ['Tap the three dots at the top right',''],
  ['Tap <em>Install and create shortcut</em>','On some phones it is called <b>Add to Home screen</b> or <b>Install app</b>.'],
  ['Tap <em>Install</em>','If Chrome asks again, tap <b>Install</b> once more.'],
  ['Done! Open ZenSport from its icon','If it asks, sign in once more.']],
 ro:[
  ['ZenSport pe telefonul tău Android','Pune pictograma pe ecranul de pornire. Durează sub un minut.'],
- ['Deschide <em>zensport.ro</em> în Chrome','Linkul s-a deschis în WhatsApp sau Facebook? Deschide-l mai întâi în <b>Chrome</b>.'],
+ ['Deschide <em>portal.zensport.ro</em> în Chrome','Linkul s-a deschis în WhatsApp sau Facebook? Deschide-l mai întâi în <b>Chrome</b>.'],
  ['Apasă pe cele trei puncte din dreapta sus',''],
  ['Apasă pe <em>Instalează și creează o comandă rapidă</em>','Uneori se numește <b>Adaugă pe ecran pornire</b> sau <b>Instalează aplicația</b>.'],
  ['Apasă pe <em>Instalează</em>','Dacă Chrome întreabă din nou, apasă încă o dată pe <b>Instalează</b>.'],
@@ -53,18 +53,18 @@ const IX=col(1),IY=rowY(3);
 const home=`<div id="home">${status('#fff')}${apps}<div class="app" id="zi" style="left:${IX}px;top:${IY}px"><img src="${base}assets/${icon}"><span>ZenSport</span></div><div class="dock"></div>${[0,1,2,3].map(x=>`<div class="app" style="left:${col(x)}px;bottom:26px"><u></u></div>`).join('')}</div>`;
 const browser=ios?`<div id="chrome" style="left:0;top:0;width:390px;height:844px">${status('#111')}
  <div class="glass" style="left:16px;top:768px;width:52px"><svg class="l" viewBox="0 0 24 24" width="24"><path d="M15 5l-7 7 7 7"/></svg></div>
- <div class="glass" style="left:78px;top:768px;width:234px;font-size:17px">zensport.ro<svg class="l" style="position:absolute;left:16px" viewBox="0 0 24 24" width="24"><path d="M3 6h18M3 12h18M3 18h12"/></svg></div>
+ <div class="glass" style="left:78px;top:768px;width:234px;font-size:17px">portal.zensport.ro<svg class="l" style="position:absolute;left:16px" viewBox="0 0 24 24" width="24"><path d="M3 6h18M3 12h18M3 18h12"/></svg></div>
  <div class="glass" style="left:322px;top:768px;width:52px"><svg class="l" viewBox="0 0 24 24" width="24"><rect x="3" y="8" width="13" height="13" rx="3"/><path d="M8 4h9a4 4 0 0 1 4 4v9"/></svg></div></div>
  <div id="menu" class="card" style="left:78px;top:532px;width:252px;border-radius:26px;box-shadow:0 10px 40px #0004;padding:8px 0;transform-origin:30px 100%"><div class="row" style="font-weight:500"><span class="ic">${shareI}</span>${L.share}</div>${ph(130)}${ph(96)}${ph(142)}</div>`
-:`<div id="chrome" style="left:0;top:0;width:390px;height:92px;background:#fff">${status('#222')}<div style="position:absolute;left:14px;top:42px;width:290px;height:42px;border-radius:21px;background:#eceff4;padding:0 18px;line-height:42px;font-size:16px">zensport.ro</div><div style="position:absolute;left:315px;top:52px;width:21px;height:21px;border:2px solid #333;border-radius:5px;font:600 12px/17px Inter;text-align:center">1</div><div style="position:absolute;left:350px;top:51px">${dots}</div></div>
+:`<div id="chrome" style="left:0;top:0;width:390px;height:92px;background:#fff">${status('#222')}<div style="position:absolute;left:14px;top:42px;width:290px;height:42px;border-radius:21px;background:#eceff4;padding:0 18px;line-height:42px;font-size:16px">portal.zensport.ro</div><div style="position:absolute;left:315px;top:52px;width:21px;height:21px;border:2px solid #333;border-radius:5px;font:600 12px/17px Inter;text-align:center">1</div><div style="position:absolute;left:350px;top:51px">${dots}</div></div>
  <div id="menu" class="card" style="left:74px;top:44px;width:308px;border-radius:14px;box-shadow:0 8px 34px #0005;padding:8px 0;transform-origin:100% 0">${ph(110)}${ph(140)}${ph(92)}${ph(128)}<div class="row" style="font-weight:500;line-height:1.25;height:64px;font-size:16px"><span class="ic">${instI}</span>${L.ics}</div>${ph(120)}${ph(84)}</div>`;
 const sheets=ios?`<div id="sh1" class="sheet" style="top:330px;height:514px;padding:22px 16px 0;overflow:hidden">
- <div style="display:flex;gap:12px;align-items:center;height:48px"><img src="${base}assets/apple-touch-icon.png" width="44" style="border-radius:10px"><div style="font-size:16px;line-height:1.3"><b style="font-weight:600">ZenSport</b><br><span style="color:#6b7280">zensport.ro</span></div></div>
+ <div style="display:flex;gap:12px;align-items:center;height:48px"><img src="${base}assets/apple-touch-icon.png" width="44" style="border-radius:10px"><div style="font-size:16px;line-height:1.3"><b style="font-weight:600">ZenSport</b><br><span style="color:#6b7280">portal.zensport.ro</span></div></div>
  <div style="position:absolute;left:16px;right:16px;top:86px;bottom:0;overflow:hidden"><div id="lst"><div style="display:flex;gap:18px;height:96px">${'<i class="ph" style="width:64px;height:64px;border-radius:15px;flex:none"></i>'.repeat(5)}</div>
  <div class="card">${ph(96)}${ph(150)}${ph(120)}</div><div class="card" style="margin-top:16px">${ph(132)}<div class="row" style="font-weight:500"><span class="ic">${plusI}</span>${L.a2h}</div>${ph(104)}${ph(140)}</div></div></div></div>
  <div id="sh2" class="sheet" style="top:64px;height:780px"><div style="position:absolute;left:18px;top:18px;width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-items:center"><svg class="l" viewBox="0 0 24 24" width="22"><path d="M5 5l14 14M19 5 5 19"/></svg></div>
  <div style="position:absolute;right:18px;top:18px;height:44px;width:108px;border-radius:22px;background:#0a7aff;color:#fff;font-weight:600;font-size:17px;line-height:44px;text-align:center">${L.add}</div>
- <div class="card" style="position:absolute;left:16px;right:16px;top:86px;height:92px;display:flex;align-items:center;gap:14px;padding:0 16px"><img src="${base}assets/apple-touch-icon.png" width="60" style="border-radius:14px"><div style="font-size:18px;line-height:1.4">ZenSport<br><span style="color:#6b7280;font-size:15px">zensport.ro</span></div></div>
+ <div class="card" style="position:absolute;left:16px;right:16px;top:86px;height:92px;display:flex;align-items:center;gap:14px;padding:0 16px"><img src="${base}assets/apple-touch-icon.png" width="60" style="border-radius:14px"><div style="font-size:18px;line-height:1.4">ZenSport<br><span style="color:#6b7280;font-size:15px">portal.zensport.ro</span></div></div>
  <div class="card" style="position:absolute;left:16px;right:16px;top:196px;height:60px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;font-size:17px">${L.web}<span style="width:58px;height:30px;border-radius:15px;background:#34c759;position:relative"><i style="position:absolute;right:2px;top:2px;width:34px;height:26px;border-radius:13px;background:#fff"></i></span></div></div>`
 :`<div id="sh1" class="sheet" style="top:534px;height:310px;background:#fff;padding:26px 20px"><div style="font-size:20px;line-height:1.25;font-weight:600;height:50px">${L.ics}</div>
  <div style="display:flex;gap:16px;align-items:center;height:84px;margin-top:8px"><img src="${base}assets/icon-maskable-512x512.png" width="48" style="border-radius:50%"><div style="font-size:18px;line-height:1.4;font-weight:600">${L.ins}<br><span style="color:#6b7280;font-size:15px;font-weight:400">ZenSport</span></div></div>
