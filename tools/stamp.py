@@ -4,7 +4,7 @@ import hashlib, re
 from pathlib import Path
 
 root = Path(__file__).resolve().parent.parent
-for page in [root / "en/index.html", root / "ro/index.html", root / "guide/index.html", root / "player.html"]:
+for page in [root / "en/index.html", root / "ro/index.html", root / "player.html"]:
     def stamp(m):
         digest = hashlib.sha256((page.parent / m[2]).resolve().read_bytes()).hexdigest()[:8]
         return f'{m[1]}="{m[2]}?v={digest}"'

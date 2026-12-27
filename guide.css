@@ -1,6 +1,6 @@
 /* The animated phone. Drawn at 540 x 960 (540 x 672 when bare); scale it from outside. */
 :where(#stage,#stage *){box-sizing:border-box;margin:0}
-#stage{position:relative;width:540px;height:960px;background:#1a2434;color:#fff;overflow:hidden;font-family:Inter,sans-serif}
+#stage{position:relative;line-height:normal;width:540px;height:960px;background:#1a2434;color:#fff;overflow:hidden;font-family:Inter,sans-serif}
 #stage>*{position:absolute}
 #logo{left:32px;top:34px;height:26px}
 #os{right:32px;top:34px;font-size:17px;line-height:26px;font-weight:600;color:#a9d4f2}
