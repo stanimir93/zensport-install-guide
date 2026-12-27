@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex"><meta name="theme-color" content="#f2f2f4"><title>ZenSport install guide (prototype)</title>
+<link rel="icon" href="../assets/apple-touch-icon.png"><link rel="stylesheet" href="../fonts.css"><link rel="stylesheet" href="../guide.css"><link rel="stylesheet" href="../page.css">
+<style>
+body{height:100dvh;display:flex;flex-direction:column;align-items:center}
+.top{width:100%;max-width:460px;padding:10px 16px;font-size:14px;color:#52525b}
+.top .seg button{min-height:44px}
+main{flex:1;min-height:0;width:100%;max-width:460px;background:#fff;display:flex;flex-direction:column;border-top:1px solid #dcdee3}
+#stagebox{flex:1;min-height:200px;background:#1a2434;position:relative;overflow:hidden}
+#fit{position:absolute;left:50%;top:0;width:540px;transform-origin:0 0}
+#intro{flex:1;min-height:180px;background:#1a2434;display:grid;place-content:center;justify-items:center;gap:12px;color:#fff;font-weight:500}
+#intro img{width:112px;height:112px;border-radius:26px}.android #intro img{border-radius:50%}
+#text{padding:18px 20px 0;min-height:136px}
+#text.step{min-height:188px}#text.step h1{text-transform:none}
+#text h1{font-size:30px}#text h1 em{font-style:normal;color:#1b5e9e}#text p{margin-top:6px;color:#52525b}#text p b{color:#0f1a2b;font-weight:600}
+#count{font-size:14px;font-weight:600;color:#1b5e9e;margin-bottom:4px}
+#act{padding:14px 20px calc(16px + env(safe-area-inset-bottom));display:flex;gap:10px;flex-wrap:wrap}
+#act .btn{flex:1 1 120px}#act .wide{flex-basis:100%}#act .link{flex-basis:100%;text-align:center;padding:10px;font-size:15px;font-weight:500}
+#note{position:fixed;left:16px;right:16px;bottom:24px;margin:auto;max-width:428px;background:#0f1a2b;color:#fff;padding:14px 16px;font-size:15px;z-index:9}
+[hidden]{display:none!important}
+@media(min-width:640px) and (min-height:760px){body{justify-content:center;padding:24px}main{flex:0 1 780px;border:1px solid #dcdee3}}
+</style></head><body>
+<div class="top"><span id="proto"></span><div class="seg" id="langs" role="group" aria-label="Language / Limbă"><button data-l="en" lang="en">EN</button><button data-l="ro" lang="ro">RO</button></div></div>
+<main><div id="intro"><img id="ic" alt=""><span>ZenSport</span></div><div id="stagebox" aria-hidden="true" hidden><div id="fit"></div></div>
+<div id="text" aria-live="polite"></div><div id="act"></div></main><div id="note" role="status" hidden></div>
+<script src="../guide.js"></script><script>
+const C={en:{proto:'Prototype of the guide inside ZenSport',h:'Put ZenSport on your home screen',p:'It opens like an app, with one tap. Which phone do you have?',go:'Show me how',inst:'Install',back:'Back',next:'Next',done:'Done',again:'Start again',video:'Watch the video instead',step:(a,b)=>`Step ${a} of ${b}`,note:'Prototype: inside ZenSport this button opens Chrome’s own install window.'},
+ro:{proto:'Prototip al ghidului din ZenSport',h:'Pune ZenSport pe ecranul principal',p:'Se deschide ca o aplicație, dintr-o apăsare. Ce telefon ai?',go:'Arată-mi cum',inst:'Instalează',back:'Înapoi',next:'Înainte',done:'Gata',again:'De la început',video:'Vezi videoclipul',step:(a,b)=>`Pasul ${a} din ${b}`,note:'Prototip: în ZenSport, acest buton deschide fereastra de instalare din Chrome.'}};
+const q=new URLSearchParams(location.search),$=s=>document.querySelector(s);
+let os=['ios','android'].includes(q.get('os'))?q.get('os'):/android/i.test(navigator.userAgent)?'android':'ios';
+let lang=['en','ro'].includes(q.get('lang'))?q.get('lang'):(navigator.language||'').toLowerCase().startsWith('ro')?'ro':'en';
+let step=0,guide,t0=0,noteT;const still=matchMedia('(prefers-reduced-motion: reduce)');
+const btn=(label,cls,fn)=>{const b=document.createElement('button');b.className='btn '+cls;b.textContent=label;b.onclick=fn;return b};
+function mount(){guide=mountGuide($('#fit'),{os,lang,bare:true,base:'../'});document.body.className=os;$('#ic').src='../assets/'+(os=='ios'?'apple-touch-icon.png':'icon-maskable-512x512.png')}
+function fit(){const b=$('#stagebox'),k=Math.min(b.clientWidth/540,b.clientHeight/672);$('#fit').style.transform=`scale(${k}) translateX(-50%)`}
+function show(n,focus){step=n;const c=C[lang],T=GUIDE_TEXTS[os][lang],last=T.length-1;document.documentElement.lang=lang;
+ $('#proto').textContent=c.proto;$('#note').hidden=true;
+ document.querySelectorAll('#langs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l==lang));
+ $('#intro').hidden=n>0;$('#stagebox').hidden=n==0;
+ $('#text').className=n?'step':'';$('#text').innerHTML=n?`<div id="count">${c.step(n,last)}</div><h1 tabindex="-1">${T[n][0]}</h1><p>${T[n][1]}</p>`:`<h1 tabindex="-1">${c.h}</h1><p>${c.p}</p>`;
+ const a=$('#act');a.replaceChildren();
+ if(!n){const s=document.createElement('div');s.className='seg wide';s.setAttribute('role','group');for(const [k,l] of [['ios','iPhone'],['android','Android']]){const b=document.createElement('button');b.textContent=l;b.setAttribute('aria-pressed',k==os);b.onclick=()=>{os=k;mount();show(0);document.querySelector('#act [aria-pressed=true]').focus()};s.append(b)}a.append(s);
+  if(os=='android')a.append(btn(c.inst,'',()=>{$('#note').textContent=c.note;$('#note').hidden=false;clearTimeout(noteT);noteT=setTimeout(()=>$('#note').hidden=true,5000)}));
+  a.append(btn(c.go,os=='android'?'quiet':'',()=>show(1,1)));
+  const v=document.createElement('a');v.className='link';v.href=`../${lang}/#${os=='ios'?'iphone':'android'}`;v.textContent=c.video;a.append(v)}
+ else a.append(btn(c.back,'quiet',()=>show(n-1,1)),btn(n==last?c.again:c.next,'',()=>show(n==last?0:n+1,1)));
+ t0=performance.now();fit();if(focus)$('#text h1').focus({preventScroll:true})}
+$('#text').addEventListener('focusin',e=>e.target.style.outline='none');
+document.querySelectorAll('#langs button').forEach(b=>b.onclick=()=>{lang=b.dataset.l;mount();show(step)});
+new ResizeObserver(fit).observe($('#stagebox'));
+// The current step plays on repeat, with a short pause; people who prefer no motion get its key moment
+(function loop(now){if(step){const a=guide.starts[step],b=guide.starts[step+1]??guide.duration;
+ guide.render(still.matches?b-(step==guide.starts.length-1?.2:1):a+Math.min(((now-t0)/1000)%(b-a+.6),b-a-.62))}requestAnimationFrame(loop)})(performance.now());
+mount();show(0);
+</script></body></html>

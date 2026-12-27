@@ -1,8 +1,4 @@
 /* The animated phone. Drawn at 540 x 960 (540 x 672 when bare); scale it from outside. */
-@font-face{font-family:Inter;src:url(assets/inter-latin-ext-wght-normal.woff2);font-weight:100 900;unicode-range:U+0100-02BA,U+1E00-1E9F}
-@font-face{font-family:Inter;src:url(assets/inter-latin-wght-normal.woff2);font-weight:100 900;unicode-range:U+0000-00FF,U+2000-206F,U+22EE,U+22EF}
-@font-face{font-family:Barlow;src:url(assets/barlow-condensed-latin-ext-600-normal.woff2);font-weight:600;unicode-range:U+0100-02BA,U+1E00-1E9F}
-@font-face{font-family:Barlow;src:url(assets/barlow-condensed-latin-600-normal.woff2);font-weight:600;unicode-range:U+0000-00FF,U+2000-206F}
 :where(#stage,#stage *){box-sizing:border-box;margin:0}
 #stage{position:relative;width:540px;height:960px;background:#1a2434;color:#fff;overflow:hidden;font-family:Inter,sans-serif}
 #stage>*{position:absolute}
