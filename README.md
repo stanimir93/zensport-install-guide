@@ -17,6 +17,8 @@ python tools/narrate.py      # pip install supertonic
 node tools/render.cjs        # npm install playwright-core, plus ffmpeg; see the notes in the file
 ```
 
+Run `python tools/stamp.py` before committing, so visitors never get an old saved script with a new page.
+
 `player.html?os=ios&lang=ro` plays the whole animation in a browser without rendering.
 
 ## Credits

@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex"><meta name="theme-color" content="#f2f2f4"><title>ZenSport install guide (prototype)</title>
-<link rel="icon" href="../assets/apple-touch-icon.png"><link rel="stylesheet" href="../fonts.css"><link rel="stylesheet" href="../guide.css"><link rel="stylesheet" href="../page.css">
+<link rel="icon" href="../assets/apple-touch-icon.png"><link rel="stylesheet" href="../fonts.css?v=9a0f874e"><link rel="stylesheet" href="../guide.css?v=3ff24fd8"><link rel="stylesheet" href="../page.css?v=b39aae23">
 <style>
 body{height:100dvh;display:flex;flex-direction:column;align-items:center}
 .top{width:100%;max-width:460px;padding:10px 16px;font-size:14px;color:#52525b}
@@ -24,7 +24,7 @@ main{flex:1;min-height:0;width:100%;max-width:460px;background:#fff;display:flex
 <div class="top"><span id="proto"></span><div class="seg" id="langs" role="group" aria-label="Language / Limbă"><button data-l="en" lang="en">EN</button><button data-l="ro" lang="ro">RO</button></div></div>
 <main><div id="intro"><img id="ic" alt=""><span>ZenSport</span></div><div id="stagebox" aria-hidden="true" hidden><div id="fit"></div></div>
 <div id="text" aria-live="polite"></div><div id="act"></div></main><div id="note" role="status" hidden></div>
-<script src="../guide.js"></script><script>
+<script src="../guide.js?v=41091335"></script><script>
 const C={en:{proto:'Prototype of the guide inside ZenSport',h:'Put ZenSport on your home screen',p:'It opens like an app, with one tap. Which phone do you have?',go:'Show me how',inst:'Install',back:'Back',next:'Next',done:'Done',again:'Start again',video:'Watch the video instead',step:(a,b)=>`Step ${a} of ${b}`,note:'Prototype: inside ZenSport this button opens Chrome’s own install window.'},
 ro:{proto:'Prototip al ghidului din ZenSport',h:'Pune ZenSport pe ecranul principal',p:'Se deschide ca o aplicație, dintr-o apăsare. Ce telefon ai?',go:'Arată-mi cum',inst:'Instalează',back:'Înapoi',next:'Înainte',done:'Gata',again:'De la început',video:'Vezi videoclipul',step:(a,b)=>`Pasul ${a} din ${b}`,note:'Prototip: în ZenSport, acest buton deschide fereastra de instalare din Chrome.'}};
 const q=new URLSearchParams(location.search),$=s=>document.querySelector(s);
