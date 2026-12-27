@@ -1,0 +1,9 @@
+#page{max-width:920px;margin:auto;padding:16px 16px 48px}
+.top img{height:26px;display:block}
+header h1{font-size:clamp(34px,8vw,52px);margin-top:28px}header p{margin-top:8px;color:#52525b;max-width:60ch}
+.two{display:grid;gap:40px;margin-top:28px}
+section{scroll-margin-top:16px}section h2{font-size:28px;text-transform:none;margin-bottom:12px}
+video{display:block;width:100%;aspect-ratio:9/16;background:#1a2434}
+section .btn{margin-top:10px}ol{margin:18px 0 0;padding-left:24px}li{margin-top:10px;padding-left:4px}li em{font-style:normal;font-weight:600}li span{display:block;color:#52525b;font-size:15px}
+footer{margin-top:40px;color:#52525b;font-size:14px}footer a{text-underline-offset:3px}
+@media(min-width:720px){.two{grid-template-columns:1fr 1fr}}

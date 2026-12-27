@@ -1,0 +1,53 @@
+/* The animated phone. Drawn at 540 x 960 (540 x 672 when bare); scale it from outside. */
+@font-face{font-family:Inter;src:url(assets/inter-latin-ext-wght-normal.woff2);font-weight:100 900;unicode-range:U+0100-02BA,U+1E00-1E9F}
+@font-face{font-family:Inter;src:url(assets/inter-latin-wght-normal.woff2);font-weight:100 900;unicode-range:U+0000-00FF,U+2000-206F,U+22EE,U+22EF}
+@font-face{font-family:Barlow;src:url(assets/barlow-condensed-latin-ext-600-normal.woff2);font-weight:600;unicode-range:U+0100-02BA,U+1E00-1E9F}
+@font-face{font-family:Barlow;src:url(assets/barlow-condensed-latin-600-normal.woff2);font-weight:600;unicode-range:U+0000-00FF,U+2000-206F}
+:where(#stage,#stage *){box-sizing:border-box;margin:0}
+#stage{position:relative;width:540px;height:960px;background:#1a2434;color:#fff;overflow:hidden;font-family:Inter,sans-serif}
+#stage>*{position:absolute}
+#logo{left:32px;top:34px;height:26px}
+#os{right:32px;top:34px;font-size:17px;line-height:26px;font-weight:600;color:#a9d4f2}
+#bar{left:32px;right:32px;top:76px;display:flex;gap:6px}
+#bar i{flex:1;height:4px;border-radius:2px;background:#ffffff2e;overflow:hidden}
+#bar i b{display:block;height:100%;background:#a9d4f2;transform-origin:0 0}
+.cap{left:32px;right:32px;top:98px}
+.cap h1{font:600 43px/1.08 Barlow,sans-serif;letter-spacing:.2px;text-wrap:balance}
+.cap h1 em{font-style:normal;color:#a9d4f2}
+.cap p{margin-top:10px;font-size:20px;line-height:1.35;color:#d5dbe6;text-wrap:pretty}
+.cap p b{color:#fff;font-weight:600}
+#area{left:0;right:0;top:288px;height:672px;overflow:hidden}
+#phone{position:absolute;left:63px;top:0;width:414px;height:868px;border-radius:62px;background:#05070b;box-shadow:0 0 0 2px #46526a,0 30px 60px #0007;transform-origin:207px 0}
+#scr{position:absolute;left:12px;top:12px;width:390px;height:844px;border-radius:50px;overflow:hidden;background:#f2f2f4;color:#111}
+.android #phone{border-radius:44px}.android #scr{border-radius:32px}
+.ios #scr{font-family:-apple-system,Inter,sans-serif}
+#scr>*{position:absolute}
+.status{left:0;right:0;top:0;height:54px;display:flex;justify-content:space-between;align-items:center;padding:4px 30px 0;font-size:17px;font-weight:600;z-index:5}
+.android .status{height:36px;font-size:14px;padding:0 20px;font-weight:500}
+.status svg{height:13px}
+.site{position:absolute;left:0;width:390px;height:790px;background-size:390px auto;background-repeat:no-repeat}
+.ios .site{top:54px}.android .site{top:92px}
+#dim{inset:0;background:#000}
+#home{inset:0;background:linear-gradient(#46618a,#22314b)}
+.app{position:absolute;width:64px;text-align:center;color:#fff;font-size:12px;font-weight:500}
+.app u{display:block;width:64px;height:64px;border-radius:15px;background:#ffffff30}
+.android .app u{border-radius:50%}
+.app img{display:block;width:64px;height:64px;border-radius:15px;box-shadow:0 4px 14px #0004}
+.android .app img{border-radius:50%}
+.app span{display:block;width:90px;margin:6px 0 0 -13px}
+.dock{position:absolute;left:12px;right:12px;bottom:12px;height:92px;border-radius:32px;background:#ffffff26}
+#launch{inset:0;background:#f2f2f4;overflow:hidden}
+.ph{background:#dcdfe5;border-radius:6px;height:12px}
+.sheet img{box-shadow:0 0 0 1px #d5d9e0}
+.hl{position:absolute;border:4px solid #1f7ae0;box-shadow:0 0 0 5px #1f7ae033}
+#dot{width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:#1a243480;border:3px solid #fff;box-shadow:0 3px 12px #0006;z-index:20}
+#rip{width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;border:4px solid #1f7ae0;z-index:19}
+.glass{background:#fffffff2;box-shadow:0 4px 18px #0000002b;border-radius:26px;height:52px;position:absolute;display:flex;align-items:center;justify-content:center}
+.sheet{left:0;width:390px;background:#f2f2f7;border-radius:30px 30px 0 0;box-shadow:0 -6px 30px #0003}
+.row{display:flex;align-items:center;gap:14px;height:56px;padding:0 18px;font-size:17px}
+.row .ic{width:26px;height:26px;flex:none;display:grid;place-items:center}
+.card{background:#fff;border-radius:20px;overflow:hidden}
+svg.l{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.cap small{display:block;margin-top:8px;font-size:15px;color:#a3aec2}
+/* Only the phone: the page around it carries the step's text */
+#stage.bare{height:672px}#stage.bare>:not(#area){display:none}#stage.bare #area{top:0}

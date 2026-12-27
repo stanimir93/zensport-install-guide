@@ -1,0 +1,9 @@
+<!doctype html>
+<!-- The whole animation on its own; tools/render.cjs films this page. ?os=ios|android&lang=en|ro -->
+<html><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>ZenSport install guide</title>
+<link rel="stylesheet" href="guide.css"><style>body{margin:0;background:#1a2434;overflow:hidden}</style></head>
+<body><div id="root"></div><script src="timings.js"></script><script src="guide.js"></script><script>
+const q=new URLSearchParams(location.search);
+window.guide=mountGuide(document.getElementById('root'),{os:q.get('os')||'ios',lang:q.get('lang')||'en'});
+if(!q.has('capture')){const t0=performance.now();(function l(){guide.render(((performance.now()-t0)/1000)%(guide.duration+1));requestAnimationFrame(l)})()}
+</script></body></html>
